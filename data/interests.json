@@ -1,6 +1,6 @@
 [
-  {"id": "ultra", "name": "100km級ウォーク"},
-  {"id": "walk", "name": "散歩"},
-  {"id": "book", "name": "読書・本"},
-  {"id": "night", "name": "工場夜景"}
+  {"id": "ultra", "name": "100km級ウォーク", "icon": "medal", "color": "#ff5d5d"},
+  {"id": "walk", "name": "散歩", "icon": "shoe", "color": "#17b07b"},
+  {"id": "book", "name": "読書・本", "icon": "book", "color": "#2d8cff"},
+  {"id": "night", "name": "工場夜景", "icon": "factory", "color": "#8a55f0"}
 ]

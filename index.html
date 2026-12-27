@@ -20,23 +20,29 @@ section>*{max-width:1160px;margin-inline:auto}
 h2{margin-block:0 16px;font-size:26px;line-height:1.3}
 #soon{background:var(--band)}
 ol{list-style:none;padding:0;margin-block:0}
-ol a{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:12px}
+ol a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;height:100%;padding:14px 16px;border-radius:20px;background:var(--bg);color:inherit;text-decoration:none}
+.ic{display:block;width:52px;height:52px;border-radius:16px;background:var(--c);transform:rotate(-5deg)}
+.ic svg{display:block;width:100%;height:100%}
+.tag{display:inline-block;padding:1px 12px;border-radius:14px;font-size:14px;font-weight:700;background:color-mix(in srgb,var(--c) 18%,var(--bg));color:color-mix(in srgb,var(--c) 55%,var(--ink))}
 ol a:hover b,h3 a:hover{text-decoration:underline}
 ol small{color:var(--sub);font-size:14px;display:block}
 .left{color:var(--hot);font-weight:700;white-space:nowrap}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-button{font:inherit;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:22px;background:none;color:inherit;cursor:pointer}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button{display:flex;align-items:center;gap:8px;font:inherit;font-weight:700;min-height:48px;padding:6px 18px 6px 8px;border:2px solid var(--c);border-radius:24px;background:none;color:inherit;cursor:pointer}
+button .ic{width:32px;height:32px;border-radius:50%;transform:none}
+button[aria-pressed=true]{background:color-mix(in srgb,var(--c) 28%,var(--bg));box-shadow:inset 0 0 0 1px var(--c)}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
-article{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 28px;padding:22px 0;border-top:1px solid var(--line)}
+article{display:grid;grid-template-columns:72px 11em minmax(0,1fr);gap:6px 22px;padding:24px 0;border-top:1px solid var(--line)}
+article>.ic{width:72px;height:72px;border-radius:22px}
 .when{font-weight:900;font-size:20px;line-height:1.4}
 .when small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
-h3{margin:0;font-size:20px;line-height:1.45}
+h3{margin:6px 0 0;font-size:20px;line-height:1.45}
 h3 a{color:inherit;text-decoration:none}
 article p{margin:4px 0 0;max-width:46em}
 .meta,.foot{color:var(--sub);font-size:14px}
 .foot a{color:inherit;display:inline-block;padding:10px 14px 10px 0}
-@media(max-width:640px){article{grid-template-columns:minmax(0,1fr)}ol a{grid-template-columns:minmax(0,1fr) auto}ol a>:nth-child(2){grid-row:2;grid-column:1/-1}}
+@media(max-width:700px){article{grid-template-columns:60px minmax(0,1fr);gap:8px 14px;align-items:center}article>.ic{width:60px;height:60px;border-radius:18px}article>:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -72,6 +78,13 @@ const left=s=>{const n=days(s);return n===0?'今日':n===1?'明日':`あと${n}�
 const cal=(e,[a,b])=>{const end=utc(b);end.setUTCDate(end.getUTCDate()+1);const f=s=>s.replace(/-/g,'');
   return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.title,dates:f(a)+'/'+f(end.toISOString().slice(0,10)),location:e.place,details:e.url})};
 
+// 24x24。白が主役で、影と差し色は薄い黒と黄色
+const icons={
+  medal:'<path fill="#ffe14d" d="M7 3h4l2 6H9zM17 3h-4l-2 6h4z"/><circle cx="12" cy="14.5" r="6.5" fill="#fff"/><path fill="var(--c)" d="m12 10.300 1.250 2.600 2.850.4-2.050 2 .5 2.850L12 16.800l-2.550 1.350.5-2.850-2.050-2 2.850-.4z"/>',
+  shoe:'<path fill="#fff" d="M3 8c2 1.500 4 1.200 5.500-.8 1.300 2.600 3.500 4.600 6.500 5.400 3 .7 6 1 6 4.400H3z"/><path fill="#ffe14d" d="M3 17h18v1.200a1.300 1.300 0 0 1-1.300 1.300H4.300A1.300 1.300 0 0 1 3 18.200z"/><path stroke="var(--c)" stroke-width="1.300" stroke-linecap="round" d="m9.500 11.800 1.800-1.500M11.800 13.500l1.700-1.600"/>',
+  book:'<path fill="#fff" d="M12 7c-2-1.700-5-2.200-9-2v13c4-.2 7 .3 9 2z"/><path fill="#dcebff" d="M12 7c2-1.700 5-2.200 9-2v13c-4-.2-7 .3-9 2z"/><path fill="#ffe14d" d="M15.500 5.600 18.500 5v7l-1.500-1.300-1.500 1.500z"/><path stroke="var(--c)" stroke-width="1.200" stroke-linecap="round" d="M5.500 9c1.600 0 2.900.2 4 .7M5.500 12c1.600 0 2.900.2 4 .7"/>',
+  factory:'<path fill="#ffe14d" d="M8.500 3a4 4 0 1 0 3 6.500A4.500 4.500 0 0 1 8.500 3z"/><path fill="#fff" d="M3 20v-7l5 3v-3l5 3V5h4v8h4v7z"/><path fill="var(--c)" d="M5.500 17h2v1.500h-2zM10 17h2v1.500h-2zM15 17h2v1.500h-2zM13 7.500h4V9h-4z"/>',
+  star:'<path fill="#fff" d="m12 3 2.700 5.700 6.300.8-4.600 4.300 1.200 6.200L12 17l-5.600 3 1.200-6.200L3 9.500l6.300-.8z"/>'};
 let spots='',shine='';
 for(const [x,y,w,h] of [[560,268,120,130],[930,250,110,148],[1060,290,90,108],[470,308,72,90],[772,140,44,250],[852,200,34,190],[362,230,34,160],[680,298,260,14]])
   for(let i=0;i<14;i++){const px=x+(i*47%w),py=y+6+(i*61%Math.max(h-8,4));spots+=`<circle cx="${px}" cy="${py}" r="${i%4?1.8:3}"/>`;
@@ -80,21 +93,26 @@ $('lights').innerHTML=spots;$('glow').innerHTML=shine;
 
 const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
 Promise.all([load('data/events.json'),load('data/interests.json')]).then(([all,genres])=>{
+  const other={name:'',icon:'star',color:'#f0559a'};
+  const genre=e=>genres.find(g=>g.id===e.genre)||other;
+  const color=g=>`style="--c:${/^#[0-9a-f]{6}$/i.test(g.color)?g.color:other.color}"`;
+  const icon=g=>`<span class="ic" aria-hidden="true"><svg viewBox="-3 -3 30 30" fill="none">${icons[g.icon]||icons.star}</svg></span>`;
+  const tag=e=>genre(e).name?`<span class="tag">${esc(genre(e).name)}</span>`:'';
   const events=all.map(e=>({...e,next:(e.dates||[]).filter(d=>d[1]>=today)}))
     .filter(e=>e.next.length||e.schedule||e.watch)
     .sort((a,b)=>(a.next[0]?.[0]||'9999').localeCompare(b.next[0]?.[0]||'9999'));
   $('count').textContent=`${events.length}件を掲載中`;
   const acts=events.flatMap(e=>[[e.open,e.open_label||'申込開始'],[e.close,'申込締切']].filter(a=>a[0]>=today).map(([d,t])=>({d,t,e})))
     .sort((a,b)=>a.d.localeCompare(b.d));
-  $('acts').innerHTML=acts.map(({d,t,e})=>`<li><a href="${link(e.url)}"><span>${md(d)}</span><span><b>${esc(e.title)}</b><small>${esc(t)}</small></span><span class="left">${left(d)}</span></a></li>`).join('')||'<li>近い申込日はありません。</li>';
+  $('acts').innerHTML=acts.map(({d,t,e})=>`<li ${color(genre(e))}><a href="${link(e.url)}">${icon(genre(e))}<span>${tag(e)}<br><b>${esc(e.title)}</b><small>${md(d)} ${esc(t)}</small></span><span class="left">${left(d)}</span></a></li>`).join('')||'<li>近い申込日はありません。</li>';
   let on='all';
   const status=e=>e.watch?'次回の発表待ち':e.open>today?`${md(e.open)}に${e.open_label||'申込開始'}`:e.close?(e.close<today?'事前申込は終了':`申込は${md(e.close)}まで`):'';
   const when=e=>e.next.length?`${span(e.next[0])}${e.next.length>1?`<small>ほか ${e.next.slice(1).map(span).join('、')}</small>`:''}`:e.schedule?`定期開催<small>${esc(e.schedule)}</small>`:'日程未定';
   const draw=()=>{
-    $('genres').innerHTML=[{id:'all',name:'すべて'},...genres].map(g=>`<button id="g-${esc(g.id)}" data-g="${esc(g.id)}" aria-pressed="${g.id===on}">${esc(g.name)}</button>`).join('');
-    $('list').innerHTML=events.filter(e=>on==='all'||e.genre===on).map(e=>`<article><div class="when">${when(e)}</div><div>
+    $('genres').innerHTML=[{...other,id:'all',name:'すべて'},...genres].map(g=>`<button ${color(g)} id="g-${esc(g.id)}" data-g="${esc(g.id)}" aria-pressed="${g.id===on}">${icon(g)}${esc(g.name)}</button>`).join('');
+    $('list').innerHTML=events.filter(e=>on==='all'||e.genre===on).map(e=>`<article ${color(genre(e))}>${icon(genre(e))}<div class="when">${when(e)}</div><div>${tag(e)}
       <h3><a href="${link(e.url)}">${esc(e.title)}</a></h3>
-      <p class="meta">${[genres.find(g=>g.id===e.genre)?.name,e.place,e.time,e.price].filter(Boolean).map(esc).join(' ・ ')}</p>
+      <p class="meta">${[e.place,e.time,e.price].filter(Boolean).map(esc).join(' ・ ')}</p>
       ${status(e)?`<p><b>${esc(status(e))}</b></p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}
       <div class="foot"><a href="${link(e.url)}">詳細を見る</a>${e.next.length?`<a href="${esc(cal(e,e.next[0]))}">Googleカレンダーに追加</a>`:''}${e.source?`<a href="${link(e.source)}">確認に使ったページ</a>`:''}<span>${md(e.checked)}確認</span></div>
       </div></article>`).join('')||'<p>このジャンルのイベントは今ありません。</p>'};
