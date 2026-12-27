@@ -60,8 +60,8 @@
       ]
     ],
     "open": "2027-01-11",
-    "note": "定員250名になり次第締切。",
-    "checked": "2026-12-27"
+    "note": "定員250名になり次第締切。1月24日などに練習会の予定もあります。",
+    "checked": "2026-12-28"
   },
   {
     "id": "tokyobay-walk",
@@ -307,5 +307,106 @@
     "price": "4,500円",
     "note": "約90分、ガイド付き。予約が少ない日や悪天候で運休することがあります。",
     "checked": "2026-12-27"
+  },
+  {
+    "id": "gunma100",
+    "genre": "ultra",
+    "title": "ぐんま100kmウォーク",
+    "place": "前橋公園 発着",
+    "url": "https://gunma100kmwalk.com/2026/10/16th_kaisaiyotei/",
+    "dates": [
+      [
+        "2027-05-08",
+        "2027-05-09"
+      ]
+    ],
+    "price": "13,000円（予定）",
+    "open": "2027-01-11",
+    "note": "100kmコースは約600名。申込開始日と参加費は10月時点の予定なので、申込前に公式サイトで確認してください。",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "yanaka-shichifukujin",
+    "genre": "walk",
+    "title": "谷中七福神巡り",
+    "place": "田端・童橋公園 集合",
+    "url": "https://moshicom.com/160030",
+    "dates": [
+      [
+        "2027-01-07",
+        "2027-01-07"
+      ]
+    ],
+    "time": "受付 9:15〜9:30",
+    "price": "500円",
+    "close": "2027-01-06",
+    "note": "約8kmを自分のペースで歩き、12:00頃に解散します。",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "musashino-shichifukujin",
+    "genre": "walk",
+    "title": "武蔵野吉祥七福神めぐり",
+    "place": "吉祥寺駅北口 周辺",
+    "url": "https://musashino-kanko.com/musashino-event/no20-shitihukuzinmeguri2027/",
+    "dates": [
+      [
+        "2027-01-03",
+        "2027-01-05"
+      ]
+    ],
+    "time": "10:00〜16:00",
+    "price": "特別バス1日券 500円",
+    "note": "5つの寺社を巡ります。御朱印付きの色紙セットは3,000円で、先着1,000名。",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "title-furuhon11",
+    "genre": "book",
+    "title": "Title 2Fの古本市 vol.11",
+    "place": "荻窪・本屋Title 2階",
+    "url": "https://hon-furuhon.com/furuhon-matsuri-guide-tokyo/",
+    "dates": [
+      [
+        "2026-12-26",
+        "2027-01-12"
+      ]
+    ],
+    "time": "12:00〜19:30",
+    "note": "12月31日〜1月6日は休業。早く閉まる日もあります。古本まつりの案内サイトの情報です。",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "gaikaku-laser",
+    "genre": "other",
+    "title": "首都圏外郭放水路 レーザーイルミネーションコース",
+    "place": "埼玉県春日部市",
+    "url": "https://gaikaku.jp/course/",
+    "dates": [],
+    "schedule": "開催日は公式の予約ページで確認",
+    "time": "約55分",
+    "price": "1,500円",
+    "note": "「地下神殿」と呼ばれる巨大な調圧水槽を、光の演出付きで見学します。",
+    "checked": "2026-12-28"
+  },
+  {
+    "id": "roppongi-stars",
+    "genre": "other",
+    "title": "六本木天文クラブ 星空の夕べ",
+    "place": "六本木ヒルズ 屋上庭園",
+    "url": "https://tcv.roppongihills.com/jp/tenmon/",
+    "dates": [
+      [
+        "2027-01-16",
+        "2027-01-16"
+      ],
+      [
+        "2027-02-17",
+        "2027-02-17"
+      ]
+    ],
+    "time": "19:00〜20:30",
+    "note": "どちらの回も参加受付中です。",
+    "checked": "2026-12-28"
   }
 ]
