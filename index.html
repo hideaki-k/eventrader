@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>イベントレーダー</title>
+<meta name="description" content="100km級ウォーク、散歩、読書、工場夜景のイベントと申込日の一覧">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1022);--ink:light-dark(#24142e,#f6edf5);--sub:light-dark(#655570,#c0afc8);--line:light-dark(#e3d9e6,#46344f);--hot:light-dark(#b8283f,#ff9a92);--band:light-dark(#fbe3dc,#321a38)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+header{position:relative;height:clamp(300px,46vw,480px);background:#4b1f4f;color:#fff;overflow:hidden}
+header svg{position:absolute;inset:0;width:100%;height:100%}
+header div{position:relative;padding:clamp(24px,4vw,52px) max(5vw,16px)}
+h1{margin:0;font-size:clamp(34px,6vw,52px);line-height:1.1;font-weight:900}
+header p{margin:10px 0 0}
+section{padding:clamp(28px,4vw,52px) max(5vw,16px)}
+section>*{max-width:1160px;margin-inline:auto}
+h2{margin-block:0 16px;font-size:26px;line-height:1.3}
+#soon{background:var(--band)}
+ol{list-style:none;padding:0;margin-block:0}
+ol a{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+ol a:hover b,h3 a:hover{text-decoration:underline}
+ol small{color:var(--sub);font-size:14px;display:block}
+.left{color:var(--hot);font-weight:700;white-space:nowrap}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+button{font:inherit;min-height:44px;padding:6px 16px;border:1px solid var(--line);border-radius:22px;background:none;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+article{display:grid;grid-template-columns:12em minmax(0,1fr);gap:4px 28px;padding:22px 0;border-top:1px solid var(--line)}
+.when{font-weight:900;font-size:20px;line-height:1.4}
+.when small{display:block;font-size:14px;font-weight:400;color:var(--sub)}
+h3{margin:0;font-size:20px;line-height:1.45}
+h3 a{color:inherit;text-decoration:none}
+article p{margin:4px 0 0;max-width:46em}
+.meta,.foot{color:var(--sub);font-size:14px}
+.foot a{color:inherit;display:inline-block;padding:10px 14px 10px 0}
+@media(max-width:640px){article{grid-template-columns:minmax(0,1fr)}ol a{grid-template-columns:minmax(0,1fr) auto}ol a>:nth-child(2){grid-row:2;grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 1200 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#341741"/><stop offset=".55" stop-color="#8a2f5c"/><stop offset="1" stop-color="#ef7f68"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#a8405f"/><stop offset="1" stop-color="#2a1236"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h1200v400H0z"/>
+<path fill="#71305f" d="M0 400V330h90v-50h26v50h110v-28h70v28h130v-90h16v90h150v-40h90v40h180v-80h20v80h140v-34h178v104z"/>
+<g fill="#ffd9cf" opacity=".5"><path d="M795 128c30-38 72-10 108-34s62-6 82-28c-8 44-48 40-82 56s-70 2-92 26z"/></g>
+<g fill="#32163f"><path d="M770 400l8-268h34l8 268zM850 400l6-206h26l6 206zM560 400V268h120v132zM930 400V250q55-34 110 0v150zM1060 400V290q45-28 90 0v110zM470 400v-92q36-24 72 0v92zM360 400l10-176h18l10 176zM680 300h260v12H680zM680 330h260v8H680zM1150 330h50v70h-50z"/></g>
+<g fill="#1f0d2b"><path d="M812 132l8 268h-14zM882 194l6 206h-12zM1012 236q14 4 28 14v150h-28zM650 268h30v132h-30z"/></g>
+<g stroke="#5d2c61" stroke-width="3" fill="none"><path d="M560 300h120M560 332h120M560 364h120M600 268v132M640 268v132M930 290h110M930 330h110M1060 330h90M470 340h72"/></g>
+<g id="lights" fill="#fff3e2"></g>
+<path fill="url(#sea)" d="M0 398h1200v82H0z"/><g id="glow" fill="#ffc9b5" opacity=".6"></g>
+</svg>
+<div><h1>イベントレーダー</h1><p id="count">イベントを読み込んでいます</p></div>
+</header>
+<main>
+<section id="soon"><h2>次に動く日</h2><ol id="acts"></ol></section>
+<section><h2>これからのイベント</h2><nav id="genres" aria-label="ジャンル"></nav><div id="list"></div></section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const link=u=>/^https:\/\//.test(u||'')?esc(u):'#';
+const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Tokyo'}).format(new Date());
+const utc=s=>new Date(s+'T00:00:00Z');
+const days=s=>Math.round((utc(s)-utc(today))/864e5);
+const md=s=>{const d=utc(s);return `${d.getUTCMonth()+1}/${d.getUTCDate()}（${'日月火水木金土'[d.getUTCDay()]}）`};
+const span=([a,b])=>a===b?md(a):`${md(a)}〜${md(b)}`;
+const left=s=>{const n=days(s);return n===0?'今日':n===1?'明日':`あと${n}日`};
+const cal=(e,[a,b])=>{const end=utc(b);end.setUTCDate(end.getUTCDate()+1);const f=s=>s.replace(/-/g,'');
+  return 'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:e.title,dates:f(a)+'/'+f(end.toISOString().slice(0,10)),location:e.place,details:e.url})};
+
+let spots='',shine='';
+for(const [x,y,w,h] of [[560,268,120,130],[930,250,110,148],[1060,290,90,108],[470,308,72,90],[772,140,44,250],[852,200,34,190],[362,230,34,160],[680,298,260,14]])
+  for(let i=0;i<14;i++){const px=x+(i*47%w),py=y+6+(i*61%Math.max(h-8,4));spots+=`<circle cx="${px}" cy="${py}" r="${i%4?1.8:3}"/>`;
+    if(i%4===0)shine+=`<path d="M${px-2} 402h4v${20+i*4}h-4z"/>`}
+$('lights').innerHTML=spots;$('glow').innerHTML=shine;
+
+const load=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+Promise.all([load('data/events.json'),load('data/interests.json')]).then(([all,genres])=>{
+  const events=all.map(e=>({...e,next:(e.dates||[]).filter(d=>d[1]>=today)}))
+    .filter(e=>e.next.length||e.schedule||e.watch)
+    .sort((a,b)=>(a.next[0]?.[0]||'9999').localeCompare(b.next[0]?.[0]||'9999'));
+  $('count').textContent=`${events.length}件を掲載中`;
+  const acts=events.flatMap(e=>[[e.open,e.open_label||'申込開始'],[e.close,'申込締切']].filter(a=>a[0]>=today).map(([d,t])=>({d,t,e})))
+    .sort((a,b)=>a.d.localeCompare(b.d));
+  $('acts').innerHTML=acts.map(({d,t,e})=>`<li><a href="${link(e.url)}"><span>${md(d)}</span><span><b>${esc(e.title)}</b><small>${esc(t)}</small></span><span class="left">${left(d)}</span></a></li>`).join('')||'<li>近い申込日はありません。</li>';
+  let on='all';
+  const status=e=>e.watch?'次回の発表待ち':e.open>today?`${md(e.open)}に${e.open_label||'申込開始'}`:e.close?(e.close<today?'事前申込は終了':`申込は${md(e.close)}まで`):'';
+  const when=e=>e.next.length?`${span(e.next[0])}${e.next.length>1?`<small>ほか ${e.next.slice(1).map(span).join('、')}</small>`:''}`:e.schedule?`定期開催<small>${esc(e.schedule)}</small>`:'日程未定';
+  const draw=()=>{
+    $('genres').innerHTML=[{id:'all',name:'すべて'},...genres].map(g=>`<button id="g-${esc(g.id)}" data-g="${esc(g.id)}" aria-pressed="${g.id===on}">${esc(g.name)}</button>`).join('');
+    $('list').innerHTML=events.filter(e=>on==='all'||e.genre===on).map(e=>`<article><div class="when">${when(e)}</div><div>
+      <h3><a href="${link(e.url)}">${esc(e.title)}</a></h3>
+      <p class="meta">${[genres.find(g=>g.id===e.genre)?.name,e.place,e.time,e.price].filter(Boolean).map(esc).join(' ・ ')}</p>
+      ${status(e)?`<p><b>${esc(status(e))}</b></p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}
+      <div class="foot"><a href="${link(e.url)}">詳細を見る</a>${e.next.length?`<a href="${esc(cal(e,e.next[0]))}">Googleカレンダーに追加</a>`:''}${e.source?`<a href="${link(e.source)}">確認に使ったページ</a>`:''}<span>${md(e.checked)}確認</span></div>
+      </div></article>`).join('')||'<p>このジャンルのイベントは今ありません。</p>'};
+  $('genres').onclick=v=>{const b=v.target.closest('button');if(b){on=b.dataset.g;draw();$('g-'+on).focus()}};
+  draw();
+}).catch(()=>{$('count').textContent='イベントを読み込めませんでした。時間をおいて開き直してください。'});
+}
+</script>
+</body>
+</html>
