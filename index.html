@@ -61,7 +61,7 @@ article p{margin:4px 0 0;max-width:46em}
 <div><h1>イベントレーダー</h1><p id="count">イベントを読み込んでいます</p></div>
 </header>
 <main>
-<section id="soon"><h2>次に動く日</h2><ol id="acts"></ol></section>
+<section id="soon"><h2>申込・チケットの日程</h2><ol id="acts"></ol></section>
 <section><h2>これからのイベント</h2><nav id="genres" aria-label="ジャンル"></nav><div id="list"></div></section>
 </main>
 <script>
@@ -104,7 +104,7 @@ Promise.all([load('data/events.json'),load('data/interests.json')]).then(([all,g
   $('count').textContent=`${events.length}件を掲載中`;
   const acts=events.flatMap(e=>[[e.open,e.open_label||'申込開始'],[e.close,'申込締切']].filter(a=>a[0]>=today).map(([d,t])=>({d,t,e})))
     .sort((a,b)=>a.d.localeCompare(b.d));
-  $('acts').innerHTML=acts.map(({d,t,e})=>`<li ${color(genre(e))}><a href="${link(e.url)}">${icon(genre(e))}<span>${tag(e)}<br><b>${esc(e.title)}</b><small>${md(d)} ${esc(t)}</small></span><span class="left">${left(d)}</span></a></li>`).join('')||'<li>近い申込日はありません。</li>';
+  $('acts').innerHTML=acts.map(({d,t,e})=>`<li ${color(genre(e))}><a href="${link(e.url)}">${icon(genre(e))}<span>${tag(e)}<br><b>${esc(e.title)}</b><small>${md(d)} ${esc(t)}</small></span><span class="left">${left(d)}</span></a></li>`).join('')||'<li>今後の申込・発売の予定はありません。</li>';
   let on='all';
   const status=e=>e.watch?'次回の発表待ち':e.open>today?`${md(e.open)}に${e.open_label||'申込開始'}`:e.close?(e.close<today?'事前申込は終了':`申込は${md(e.close)}まで`):'';
   const when=e=>e.next.length?`${span(e.next[0])}${e.next.length>1?`<small>ほか ${e.next.slice(1).map(span).join('、')}</small>`:''}`:e.schedule?`定期開催<small>${esc(e.schedule)}</small>`:'日程未定';
@@ -114,8 +114,8 @@ Promise.all([load('data/events.json'),load('data/interests.json')]).then(([all,g
       <h3><a href="${link(e.url)}">${esc(e.title)}</a></h3>
       <p class="meta">${[e.place,e.time,e.price].filter(Boolean).map(esc).join(' ・ ')}</p>
       ${status(e)?`<p><b>${esc(status(e))}</b></p>`:''}${e.note?`<p>${esc(e.note)}</p>`:''}
-      <div class="foot"><a href="${link(e.url)}">詳細を見る</a>${e.next.length?`<a href="${esc(cal(e,e.next[0]))}">Googleカレンダーに追加</a>`:''}${e.source?`<a href="${link(e.source)}">確認に使ったページ</a>`:''}<span>${md(e.checked)}確認</span></div>
-      </div></article>`).join('')||'<p>このジャンルのイベントは今ありません。</p>'};
+      <div class="foot"><a href="${link(e.url)}">詳細を見る</a>${e.next.length?`<a href="${esc(cal(e,e.next[0]))}">Googleカレンダーに追加</a>`:''}${e.source?`<a href="${link(e.source)}">参考ページ</a>`:''}<span>${md(e.checked)}時点の情報</span></div>
+      </div></article>`).join('')||'<p>このジャンルのイベントは、今のところありません。</p>'};
   $('genres').onclick=v=>{const b=v.target.closest('button');if(b){on=b.dataset.g;draw();$('g-'+on).focus()}};
   draw();
 }).catch(()=>{$('count').textContent='イベントを読み込めませんでした。時間をおいて開き直してください。'});
