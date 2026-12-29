@@ -391,9 +391,9 @@
   },
   {
     "id": "roppongi-stars",
-    "genre": "other",
+    "genre": "star",
     "title": "六本木天文クラブ 星空の夕べ",
-    "place": "六本木ヒルズ 屋上庭園",
+    "place": "六本木ヒルズ",
     "url": "https://tcv.roppongihills.com/jp/tenmon/",
     "dates": [
       [
@@ -406,7 +406,178 @@
       ]
     ],
     "time": "19:00〜20:30",
-    "note": "どちらの回も参加受付中です。",
-    "checked": "2026-12-28"
+    "note": "ミニセミナーのあと、屋上庭園で星を観ます。事前申込の先着順で、1月16日の回も受付中です。",
+    "checked": "2026-12-29",
+    "price": "2,500円（1/16の回）"
+  },
+  {
+    "id": "quadrantids2027",
+    "genre": "star",
+    "title": "しぶんぎ座流星群",
+    "place": "空の暗い場所",
+    "url": "https://www.nao.ac.jp/astro/sky/2027/01-topics03.html",
+    "dates": [
+      [
+        "2027-01-04",
+        "2027-01-04"
+      ]
+    ],
+    "time": "未明 1:00〜5:00台",
+    "price": "無料",
+    "note": "いちばん多く見えるのは5時頃で、暗い場所なら1時間に15〜20個ほど。月明かりの影響は小さい見込みです。",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "naoj-mitaka-01",
+    "genre": "star",
+    "title": "国立天文台 定例観望会",
+    "place": "三鷹キャンパス",
+    "url": "https://prc.nao.ac.jp/stargazing/index.html",
+    "dates": [
+      [
+        "2027-01-23",
+        "2027-01-23"
+      ]
+    ],
+    "time": "18:30 または 19:05 集合",
+    "price": "無料",
+    "open": "2027-01-13",
+    "close": "2027-01-14",
+    "note": "申込は1月13日11:00から14日12:00までの約1日だけ。抽選で、各グループ50名です。",
+    "source": "https://hoshizoraguide.com/event/naoj-mitaka-stargazing-onsite/",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "tamarokuto-01",
+    "genre": "star",
+    "title": "多摩六都科学館 天体観望会",
+    "place": "西東京市",
+    "url": "https://www.tamarokuto.or.jp/event/index.html?c=event&info=3732&day=2027-01-16",
+    "dates": [
+      [
+        "2027-01-16",
+        "2027-01-16"
+      ]
+    ],
+    "time": "18:00〜19:30",
+    "price": "500円",
+    "close": "2027-01-04",
+    "note": "Webで申し込む抽選制。日程と締切は星空イベントの案内サイトの情報なので、公式ページでも確認してください。",
+    "source": "https://hoshizoraguide.com/event/stargazing-party-tamarokuto-science-center/",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "kawasaki-stars",
+    "genre": "star",
+    "title": "星を見る夕べ",
+    "place": "かわさき宙と緑の科学館",
+    "url": "https://www.nature-kawasaki.jp/event/hoshi-yube",
+    "dates": [
+      [
+        "2027-01-16",
+        "2027-01-16"
+      ],
+      [
+        "2027-02-13",
+        "2027-02-13"
+      ],
+      [
+        "2027-03-13",
+        "2027-03-13"
+      ]
+    ],
+    "time": "受付 17:45〜18:00",
+    "price": "無料",
+    "note": "申込不要で、当日先着順に整理券を配ります。プラネタリウムの解説のあと望遠鏡で観察します。開催するかどうかは当日15時に発表されます。",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "fuchu-stars-01",
+    "genre": "star",
+    "title": "郷土の森 星空観望会「上弦の月と土星」",
+    "place": "府中市郷土の森博物館",
+    "url": "https://www.fuchu-cpf.or.jp/museum/event/1000075/1002888/index.html",
+    "dates": [
+      [
+        "2027-01-16",
+        "2027-01-16"
+      ]
+    ],
+    "time": "18:00〜 / 19:00〜",
+    "price": "300円",
+    "note": "各回50人、Peatixで先着順。雨や曇りの日はプラネタリウムでの解説に変わることがあります。",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "fuchu-stars-02",
+    "genre": "star",
+    "title": "郷土の森 星空観望会「すばるとオリオン星雲」",
+    "place": "府中市郷土の森博物館",
+    "url": "https://www.fuchu-cpf.or.jp/museum/event/1000075/1002888/index.html",
+    "dates": [
+      [
+        "2027-02-06",
+        "2027-02-06"
+      ]
+    ],
+    "time": "18:30〜 / 19:30〜",
+    "price": "300円",
+    "note": "各回50人、Peatixで先着順。雨や曇りの日はプラネタリウムでの解説に変わることがあります。",
+    "checked": "2026-12-29",
+    "open": "2027-01-23"
+  },
+  {
+    "id": "fuchu-stars-03",
+    "genre": "star",
+    "title": "郷土の森 星空観望会「木星と火星」",
+    "place": "府中市郷土の森博物館",
+    "url": "https://www.fuchu-cpf.or.jp/museum/event/1000075/1002888/index.html",
+    "dates": [
+      [
+        "2027-03-13",
+        "2027-03-13"
+      ]
+    ],
+    "time": "19:00〜 / 20:00〜",
+    "price": "300円",
+    "note": "各回50人、Peatixで先着順。雨や曇りの日はプラネタリウムでの解説に変わることがあります。",
+    "checked": "2026-12-29",
+    "open": "2027-02-27"
+  },
+  {
+    "id": "setagaya-stars-03",
+    "genre": "star",
+    "title": "世田谷区 天体観望会（月・木星）",
+    "place": "世田谷区立中央図書館",
+    "url": "https://www.city.setagaya.lg.jp/02261/17486.html",
+    "dates": [
+      [
+        "2027-03-19",
+        "2027-03-19"
+      ]
+    ],
+    "time": "18:30〜20:00",
+    "price": "無料",
+    "open": "2027-02-19",
+    "close": "2027-03-01",
+    "note": "定員80名。応募が多いときは抽選です。",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "perseids2027",
+    "genre": "star",
+    "title": "ペルセウス座流星群",
+    "place": "空の暗い場所",
+    "url": "https://hinodejikan.jp/koyomi/meteor-showers-2027/",
+    "dates": [
+      [
+        "2027-08-14",
+        "2027-08-14"
+      ]
+    ],
+    "time": "未明",
+    "price": "無料",
+    "note": "月が沈んだあとの未明が見ごろで、暗い場所なら1時間に35個ほど。暦の案内サイトが国立天文台の予報をまとめた情報です。",
+    "checked": "2026-12-29"
   }
 ]

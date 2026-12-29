@@ -4,7 +4,7 @@
 
 - `index.html`: 表示ページ（GitHub Pages）
 - `data/events.json`: イベント一覧。日付は日本時間の `YYYY-MM-DD`
-- `data/interests.json`: 興味のあるジャンルと表示順。`icon` は `medal` `shoe` `book` `factory` `compass` `star`、`color` は `#rrggbb`
+- `data/interests.json`: 興味のあるジャンルと表示順。`icon` は `medal` `shoe` `book` `factory` `telescope` `compass` `star`、`color` は `#rrggbb`
 
 このリポジトリは公開されています。個人的なメモや予定は入れないでください。
 
